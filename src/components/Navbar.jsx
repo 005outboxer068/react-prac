@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
+import Logo from './Logo'
 import './Navbar.css'
-const Logo = () => (
-  <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden fill="currentColor" style={{marginRight:'.45rem'}}>
-    <path d="M4 16a12 12 0 1 1 24 0 12 12 0 0 1-24 0zm12-9l7 15h-3l-1.7-3.8h-4.6L12 22H9l7-15zm0 4.2L13.8 17h4.4L16 11.2z"/>
-  </svg>
-)
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -45,13 +41,20 @@ export default function Navbar() {
     setUser(null)
     navigate('/login')
   }
+
   const isHome = location.pathname === '/'
-  const topClass = isHome && !scrolled ? 'top' : ''
+  const topClass = isHome && !scrolled ? 'top' : 'scrolled'
+
   return (
     <header className={`nav ${topClass}`}>
       <div className="nav-inner">
         <div className="nav-left">
-          <Link to="/" className="logo" aria-label="Home"><Logo /> ATGS</Link>
+          <Link to="/" className="logo" aria-label="Home">
+            <span className="logo-icon">
+              <Logo size={32} />
+            </span>
+            <span className="logo-text">ATGS</span>
+          </Link>
         </div>
         <button
           className="nav-toggle"
@@ -60,7 +63,11 @@ export default function Navbar() {
           aria-label="Toggle navigation menu"
           onClick={() => setOpen(v => !v)}
         >
-          ☰
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
         <nav id="nav-menu" className={`nav-center ${open ? 'open' : ''}`} aria-label="Primary">
           <a href="#features">Features</a>
@@ -78,7 +85,9 @@ export default function Navbar() {
               <Link to={roleDashboardPath(user.role)} className="btn btn-ghost">Dashboard</Link>
               <button className="btn user-chip" onClick={logout} title="Logout">
                 <span className="avatar" aria-hidden>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5.33 0-8 2.67-8 6v2h16v-2c0-3.33-2.67-6-8-6z"/></svg>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5.33 0-8 2.67-8 6v2h16v-2c0-3.33-2.67-6-8-6z"/>
+                  </svg>
                 </span>
                 {user?.user?.name || user?.user?.email || 'Account'}
               </button>
@@ -89,5 +98,3 @@ export default function Navbar() {
     </header>
   )
 }
-
-
